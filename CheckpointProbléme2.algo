@@ -1,0 +1,30 @@
+PROCEDURE dot_product(v1, v2 : ARRAY_OF FLOAT, VAR ps : FLOAT)
+VAR
+    i : INTEGER;
+BEGIN
+    ps := 0;
+    FOR i FROM 0 TO v1.length - 1 DO
+        ps := ps + (v1[i] * v2[i]);
+    END_FOR
+END
+
+ALGORITHME VerificationOrthogonalite
+VAR
+    v1, v2 : ARRAY_OF FLOAT[3];
+    n, i : INTEGER;
+    prod_scalaire : FLOAT;
+BEGIN
+    Write("Entrez le nombre de couples de vecteurs :");
+    Read(n);
+
+    FOR i FROM 1 TO n DO
+        // Remplissage des vecteurs v1 et v2 (lecture utilisateur ignorée ici pour la clarté)
+        dot_product(v1, v2, prod_scalaire); // Appel par référence
+        
+        IF (prod_scalaire = 0) THEN
+            Write("Les vecteurs sont orthogonaux");
+        ELSE
+            Write("Les vecteurs ne sont pas orthogonaux");
+        END_IF
+    END_FOR
+END
